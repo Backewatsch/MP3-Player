@@ -85,6 +85,13 @@ struct CollectionHeader<Art: View>: View {
     var playlistID: UUID? = nil
     @ViewBuilder let art: () -> Art
 
+    /// Die Wiedergabeliste besteht genau aus dieser Sammlung und steht pausiert darin
+    private var pausedHere: Bool {
+        guard !player.isPlaying, let current = player.current, player.queue.count == tracks.count,
+              tracks.contains(where: { $0.id == current.id }) else { return false }
+        return Set(player.queue.map(\.id)) == Set(tracks.map(\.id))
+    }
+
     var body: some View {
         let playing = player.isPlaying && tracks.contains { $0.id == player.current?.id }
         VStack(spacing: 14) {
@@ -97,7 +104,12 @@ struct CollectionHeader<Art: View>: View {
             // Zwei Knöpfe wie in den Apple-Apps: Abspielen und Zufällig
             HStack(spacing: 12) {
                 Button {
-                    if playing { player.pause() } else {
+                    if playing {
+                        player.pause()
+                    } else if pausedHere {
+                        // Pausiert mitten in dieser Sammlung → an derselben Stelle weiter statt von vorn
+                        player.resume()
+                    } else {
                         player.shuffle = false
                         if !tracks.isEmpty { player.play(tracks, startAt: 0, playlistID: playlistID) }
                     }

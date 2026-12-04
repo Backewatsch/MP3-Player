@@ -137,10 +137,11 @@ struct AddTracksSheet: View {
     @Environment(\.dismiss) private var dismiss
     let playlist: Playlist
     @State private var selected = Set<UUID>()
+    @State private var query = ""
 
     var body: some View {
         NavigationStack {
-            List(library.sortedTracks) { track in
+            List(LibrarySearch.filter(library.sortedTracks, query: query)) { track in
                 let already = playlist.trackIDs.contains(track.id)
                 Button {
                     if selected.contains(track.id) { selected.remove(track.id) } else { selected.insert(track.id) }
@@ -156,6 +157,7 @@ struct AddTracksSheet: View {
             }
             .navigationTitle("Titel hinzufügen")
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Titel oder Interpret suchen")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -163,6 +165,7 @@ struct AddTracksSheet: View {
                         for track in library.sortedTracks where selected.contains(track.id) {
                             library.add(track, to: playlist)
                         }
+                        Notice.show(selected.count == 1 ? "1 Lied hinzugefügt" : "\(selected.count) Lieder hinzugefügt", symbol: "plus.circle.fill")
                         dismiss()
                     }
                     .disabled(selected.isEmpty)

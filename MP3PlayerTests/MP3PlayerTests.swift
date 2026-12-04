@@ -391,6 +391,26 @@ final class ConverterAndExtrasTests: XCTestCase {
         library.deletePlaylist(playlist)
     }
 
+    func testBrokenSongIsSkippedAndPausedCollectionResumes() async throws {
+        let good = try await library.importAudio(from: try Fixture.tempCopy("tagged.mp3", as: "gut-\(UUID().uuidString.prefix(6)).mp3"), move: true)
+        created.append(good)
+        // Ein Eintrag, dessen Datei fehlt (z. B. in der Dateien-App gelöscht)
+        let broken = Track(id: UUID(), fileName: "fehlt-\(UUID().uuidString).mp3", title: "Kaputt", artist: "", duration: 3,
+                           addedAt: Date())
+        let player = AudioPlayer()
+        player.play([broken, good], startAt: 0)
+        XCTAssertEqual(player.current?.id, good.id, "das kaputte Lied wird übersprungen")
+        XCTAssertTrue(player.isPlaying)
+        XCTAssertNil(player.errorMessage, "kein Fenster, nur ein kurzer Hinweis")
+
+        // Nur ein kaputtes Lied: Meldung wie bisher, nichts spielt
+        player.play([broken], startAt: 0)
+        XCTAssertFalse(player.isPlaying)
+        XCTAssertNotNil(player.errorMessage)
+        player.errorMessage = nil
+        player.stop()
+    }
+
     func testSongInfoReadsCredits() async throws {
         let track = try await library.importAudio(from: try Fixture.tempCopy("tagged.mp3", as: "info-\(UUID().uuidString.prefix(6)).mp3"), move: true)
         created.append(track)

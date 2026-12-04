@@ -77,6 +77,11 @@ final class AudioPlayer: NSObject, ObservableObject {
     private var originalOrder: [Track] = []
     /// Wie viele „Als Nächstes“-Titel schon hinter dem laufenden stehen
     private var nextUpCount = 0
+    /// Zuletzt gespeicherte Wiedergabeliste – neu geschrieben wird sie nur, wenn sie sich geändert hat
+    private var savedQueueIDs: [String]?
+    private var savedOriginalIDs: [String]?
+    /// Lieder, die sich hintereinander nicht abspielen ließen (verhindert endloses Überspringen)
+    private var failedInRow = 0
     /// Für Verlauf/Zählung des laufenden Titels
     private var startedID: UUID?
     private var countedID: UUID?
@@ -388,10 +393,22 @@ final class AudioPlayer: NSObject, ObservableObject {
     func saveQueue() {
         guard !queue.isEmpty, let index else {
             defaults.removeObject(forKey: "playback.queue")
+            savedQueueIDs = nil
+            savedOriginalIDs = nil
             return
         }
-        defaults.set(queue.map(\.id.uuidString), forKey: "playback.queue")
-        defaults.set(originalOrder.map(\.id.uuidString), forKey: "playback.original")
+        // Die (womöglich lange) Liste nur schreiben, wenn sie sich geändert hat – beim Hören alle 5 s
+        // genügen Titel und Stelle
+        let ids = queue.map(\.id.uuidString)
+        if ids != savedQueueIDs {
+            defaults.set(ids, forKey: "playback.queue")
+            savedQueueIDs = ids
+        }
+        let original = originalOrder.map(\.id.uuidString)
+        if original != savedOriginalIDs {
+            defaults.set(original, forKey: "playback.original")
+            savedOriginalIDs = original
+        }
         defaults.set(index, forKey: "playback.index")
         defaults.set(isPlaying ? Double(currentFrame) / sampleRate : currentTime, forKey: "playback.position")
         defaults.set(shuffle, forKey: "playback.shuffle")
@@ -548,6 +565,7 @@ final class AudioPlayer: NSObject, ObservableObject {
         flushListening()
         do {
             let f = try AVAudioFile(forReading: track.fileURL)
+            failedInRow = 0
             connect(for: f.processingFormat)
             file = f
             sampleRate = f.processingFormat.sampleRate
@@ -580,6 +598,17 @@ final class AudioPlayer: NSObject, ObservableObject {
             updateNowPlaying()
             saveQueue()
         } catch {
+            // Datei fehlt oder ist beschädigt: Läuft gerade Musik, mit dem nächsten Lied weitermachen
+            failedInRow += 1
+            if autoplay, queue.count > 1, failedInRow < min(10, queue.count),
+               let n = nextIndex(after: i, userInitiated: false), n != i {
+                Notice.show("„\(track.title)“ lässt sich nicht abspielen – weiter mit dem nächsten Lied.",
+                            symbol: "exclamationmark.triangle.fill")
+                history.append(i)
+                load(index: n, autoplay: true)
+                return
+            }
+            failedInRow = 0
             errorMessage = "„\(track.title)“ kann nicht abgespielt werden: \(error.localizedDescription)"
             generation += 1
             node.stop()
@@ -713,7 +742,8 @@ final class AudioPlayer: NSObject, ObservableObject {
         // Hörzeit und „richtig gehört“
         listenedPending += delta
         heardSeconds += delta
-        if listenedPending >= 30 { flushListening(); lastTick = now }
+        // Hörzeit für die Statistik: bei Pause und Liedwechsel ohnehin, sonst alle 5 Minuten (jedes Mal wird die Mediathek gespeichert)
+        if listenedPending >= 300 { flushListening(); lastTick = now }
         if let id = current?.id, countedID != id, heardSeconds >= min(30, max(1, duration / 2)) {
             countedID = id
             onTrackPlayed?(id)

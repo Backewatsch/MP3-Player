@@ -118,11 +118,12 @@ class QueueTest {
     @Test fun bigButtonPausesInsteadOfStartingOver() {
         val list = listOf(a, b, c)
         main { app.player.play(list, 1); app.player.setRepeatMode(androidx.media3.common.Player.REPEAT_MODE_ONE) }
-        waitFor("B läuft") { currentId() == b.id && app.player.state.value.isPlaying }
+        // Das Testgerät braucht manchmal länger, bis der Ton wirklich läuft
+        waitFor("B läuft", 30_000) { currentId() == b.id && app.player.state.value.isPlaying }
         main { app.player.playOrPause(list) }
         waitFor("Pause – B bleibt an der Reihe") { !app.player.state.value.isPlaying && currentId() == b.id && queue().size == 3 }
         main { app.player.playOrPause(list) }
-        waitFor("weiter bei B, nicht von vorn") { app.player.state.value.isPlaying && currentId() == b.id }
+        waitFor("weiter bei B, nicht von vorn", 30_000) { app.player.state.value.isPlaying && currentId() == b.id }
         // Eine andere Sammlung startet von vorn
         main { app.player.playOrPause(listOf(x, y)) }
         waitFor("X startet") { currentId() == x.id && queue() == listOf(x.id, y.id) }

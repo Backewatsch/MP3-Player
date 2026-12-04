@@ -6,7 +6,21 @@ enum Duplicates {
         pattern: "\\((official|offizielles|lyrics?|audio|video|hq|hd|explicit|clean|remaster(ed)?|\\d{4} remaster(ed)?)[^)]*\\)|\\[(official|lyrics?|audio|video|hq|hd|explicit)[^\\]]*\\]|\\(\\d+\\)$",
         options: [.caseInsensitive])
 
+    /// Schon umgeformte Texte: Die Suche fragt bei jedem getippten Buchstaben alle Titel, Interpreten und Alben ab
+    private static let normalized: NSCache<NSString, NSString> = {
+        let cache = NSCache<NSString, NSString>()
+        cache.countLimit = 60_000
+        return cache
+    }()
+
     static func normalize(_ text: String) -> String {
+        if let hit = normalized.object(forKey: text as NSString) { return hit as String }
+        let result = makeNormalized(text)
+        normalized.setObject(result as NSString, forKey: text as NSString)
+        return result
+    }
+
+    private static func makeNormalized(_ text: String) -> String {
         var s = text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "de_DE"))
         s = noise.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: " ")
         let parts = s.components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
