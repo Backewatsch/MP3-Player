@@ -416,7 +416,7 @@ private fun SummaryCard(r: Recap.Result, layer: GraphicsLayer, modifier: Modifie
             }
         }
         Spacer(Modifier.height(14.dp))
-        Text("ILLEGAL FREEDOM MUSIC", color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp, letterSpacing = 2.sp)
+        Text("MP3-Player", color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp, letterSpacing = 2.sp)
     }
 }
 

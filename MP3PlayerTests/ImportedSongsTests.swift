@@ -269,7 +269,7 @@ final class ImportedSongsTests: XCTestCase {
             _ = try await library.importSongs(from: Fixture.url("tagged.mp3"))
             XCTFail("eine MP3 ist keine Sicherung")
         } catch {
-            XCTAssertEqual(error.localizedDescription, "Das ist keine Sicherung von ILLEGAL FREEDOM MUSIC.")
+            XCTAssertEqual(error.localizedDescription, "Das ist keine Sicherung der App „MP3-Player“.")
         }
 
         // Sicherung ohne Musik

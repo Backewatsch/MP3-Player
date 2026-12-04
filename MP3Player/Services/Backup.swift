@@ -31,7 +31,7 @@ enum BackupError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notABackup:
-            return "Das ist keine Sicherung von ILLEGAL FREEDOM MUSIC."
+            return "Das ist keine Sicherung der App „MP3-Player“."
         case .notEnoughSpace(let bytes):
             let size = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
             return "Zu wenig freier Speicher: Die Sicherung braucht etwa \(size)."

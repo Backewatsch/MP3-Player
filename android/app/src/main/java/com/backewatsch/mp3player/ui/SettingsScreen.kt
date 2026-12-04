@@ -174,7 +174,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                 Artwork(null, 56.dp, 13.dp)
                 Spacer(Modifier.width(14.dp))
                 Column {
-                    Text("ILLEGAL FREEDOM MUSIC", fontWeight = FontWeight.SemiBold)
+                    Text("MP3-Player", fontWeight = FontWeight.SemiBold)
                     Text("Version ${app.updates.currentVersion} (Build ${app.updates.currentBuild})",
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("currentVersion"))
                     Text("${lib.tracks.size} Titel · ${lib.playlists.size} Playlists", style = MaterialTheme.typography.bodySmall,
@@ -297,7 +297,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 ActionLine("Sicherung erstellen", Icons.Default.Save, "backupCreate", enabled = !backupBusy) {
-                    exporter.launch("ILLEGAL-FREEDOM-MUSIC-Sicherung-$dateTag.zip")
+                    exporter.launch("MP3-Player-Sicherung-$dateTag.zip")
                 }
                 ActionLine("Sicherung wiederherstellen", Icons.Default.Restore, "backupRestore", enabled = !backupBusy) {
                     restorer.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
@@ -312,7 +312,7 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             SectionHeader("Neues Handy")
             Card {
                 ActionLine("Alle Lieder exportieren", Icons.Default.Upload, "exportSongs", enabled = !backupBusy) {
-                    songExporter.launch("ILLEGAL-FREEDOM-MUSIC-Lieder-$dateTag.zip")
+                    songExporter.launch("MP3-Player-Lieder-$dateTag.zip")
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 ActionLine("Lieder importieren", Icons.Default.Download, "importSongs", enabled = !backupBusy) {

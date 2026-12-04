@@ -401,7 +401,7 @@ jobs:
             # Tag existiert schon (von Hand gesetzt)
             gh release create "$GITHUB_REF_NAME" $FILES \
               --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "ILLEGAL FREEDOM MUSIC $APP_VERSION" --notes-file notes.md --latest
+              --title "MP3-Player $APP_VERSION" --notes-file notes.md --latest
             exit 0
           fi
           # GitHub lehnt das Anlegen gelegentlich mit HTTP 403 ab – daher mehrere Versuche
@@ -409,7 +409,7 @@ jobs:
             if gh release create "v$APP_VERSION" $FILES \
                  --repo "$GITHUB_REPOSITORY" \
                  --target "$GITHUB_SHA" \
-                 --title "ILLEGAL FREEDOM MUSIC $APP_VERSION" \
+                 --title "MP3-Player $APP_VERSION" \
                  --notes-file notes.md \
                  --latest; then
               echo "Release v$APP_VERSION veröffentlicht (Versuch $attempt)"

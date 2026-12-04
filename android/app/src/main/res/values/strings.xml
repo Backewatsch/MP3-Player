@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ILLEGAL FREEDOM MUSIC</string>
+    <string name="app_name">MP3-Player</string>
     <string name="widget_idle">Nichts läuft</string>
     <string name="widget_description">Musik steuern: Abspielen, Pause, Weiter, Herz</string>
     <string name="widget_fav">Lieblingssong</string>

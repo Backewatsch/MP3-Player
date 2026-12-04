@@ -326,10 +326,10 @@ class ImportedSongsTest {
         val noInfo = runCatching {
             runBlocking { Backup(newPhone).restoreInfo(ByteArrayInputStream("kein Archiv".toByteArray())) }
         }.exceptionOrNull()
-        assertEquals("Das ist keine Sicherung von ILLEGAL FREEDOM MUSIC.", noInfo?.message)
+        assertEquals("Das ist keine Sicherung der App „MP3-Player“.", noInfo?.message)
 
         val noBackup = runCatching { importInto(newPhone, "kein Archiv".toByteArray()) }.exceptionOrNull()
-        assertEquals("Das ist keine Sicherung von ILLEGAL FREEDOM MUSIC.", noBackup?.message)
+        assertEquals("Das ist keine Sicherung der App „MP3-Player“.", noBackup?.message)
 
         runBlocking { oldPhone.import(asset("untagged.mp3", "Eins.mp3"), move = true) }
         val withoutMusic = ByteArrayOutputStream().also { runBlocking { Backup(oldPhone).export(it, includeMusic = false) } }.toByteArray()

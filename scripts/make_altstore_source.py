@@ -30,14 +30,14 @@ notes = "\n".join(l for l in args.notes.splitlines()
 tag = args.release_tag or f"v{args.version}"
 base = f"https://github.com/{args.repo}"
 source = {
-    "name": "ILLEGAL FREEDOM MUSIC",
+    "name": "MP3-Player",
     "identifier": "com.backewatsch.mp3player.source",
-    "subtitle": "Updates für ILLEGAL FREEDOM MUSIC",
+    "subtitle": "Updates für MP3-Player",
     "sourceURL": f"{base}/releases/latest/download/altstore-source.json",
     "website": base,
     "apps": [
         {
-            "name": "ILLEGAL FREEDOM MUSIC",
+            "name": "MP3-Player",
             "bundleIdentifier": "com.backewatsch.mp3player",
             "developerName": args.repo.split("/")[0],
             "subtitle": "MP3s abspielen und herunterladen",

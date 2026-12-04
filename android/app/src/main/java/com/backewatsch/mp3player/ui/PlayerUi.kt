@@ -201,7 +201,7 @@ fun NowPlayingSheet(onDismiss: () -> Unit) {
                     IconButton(onClick = onDismiss) { Icon(Icons.Default.KeyboardArrowDown, "Schließen", tint = Color.White, modifier = Modifier.size(32.dp)) }
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("WIRD GESPIELT", style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.7f), letterSpacing = 1.5.sp)
-                        Text(track.album.ifEmpty { "ILLEGAL FREEDOM MUSIC" }, style = MaterialTheme.typography.labelLarge, color = Color.White,
+                        Text(track.album.ifEmpty { "MP3-Player" }, style = MaterialTheme.typography.labelLarge, color = Color.White,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     IconButton(onClick = { nav.actions.open(track) }) { Icon(Icons.Default.MoreVert, "Optionen", tint = Color.White) }

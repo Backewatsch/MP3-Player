@@ -38,7 +38,7 @@ struct MusicWidgetView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Image(systemName: "music.note").font(.title2.weight(.bold))
                     Spacer(minLength: 0)
-                    Text("ILLEGAL\nFREEDOM\nMUSIC").font(.caption.weight(.heavy)).lineSpacing(1)
+                    Text("MP3-\nPlayer").font(.caption.weight(.heavy)).lineSpacing(1)
                 }
                 .frame(maxHeight: .infinity, alignment: .leading)
                 Spacer(minLength: 0)
@@ -90,7 +90,7 @@ struct MusicWidget: Widget {
         StaticConfiguration(kind: "MusicWidget", provider: MusicProvider()) { _ in
             MusicWidgetView()
         }
-        .configurationDisplayName("ILLEGAL FREEDOM MUSIC")
+        .configurationDisplayName("MP3-Player")
         .description("Musik mit einem Tipp starten: Weiterhören, Zufällig oder Lieblingssongs.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular])
     }

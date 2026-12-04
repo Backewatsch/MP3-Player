@@ -61,7 +61,7 @@ fun FileAccessDialog(what: String, onDismiss: () -> Unit, libraryOnly: (() -> Un
         title = { Text("Zugriff auf Originaldateien") },
         text = {
             Text("$what liegt außerhalb der App (z. B. in Samsung Music oder im Download-Ordner). Damit die App es " +
-                "dort ändern oder löschen darf, schalte einmalig „Zugriff auf alle Dateien“ für ILLEGAL FREEDOM MUSIC ein " +
+                "dort ändern oder löschen darf, schalte einmalig „Zugriff auf alle Dateien“ für MP3-Player ein " +
                 "und versuche es danach erneut.")
         },
         confirmButton = {

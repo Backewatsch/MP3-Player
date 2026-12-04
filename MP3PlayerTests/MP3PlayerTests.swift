@@ -753,9 +753,9 @@ final class UpdateCheckerTests: XCTestCase {
     func testParseAltStoreSource() throws {
         let source = """
         {
-          "name": "ILLEGAL FREEDOM MUSIC",
+          "name": "MP3-Player",
           "apps": [
-            { "name": "ILLEGAL FREEDOM MUSIC", "bundleIdentifier": "com.backewatsch.mp3player",
+            { "name": "MP3-Player", "bundleIdentifier": "com.backewatsch.mp3player",
               "versions": [
                 { "version": "1.0.107", "buildVersion": "107", "date": "2026-11-11T08:00:00Z",
                   "localizedDescription": "Suche in Playlists",

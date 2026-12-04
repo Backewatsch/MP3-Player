@@ -54,7 +54,7 @@ struct SettingsView: View {
                             .frame(width: 56, height: 56)
                             .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("ILLEGAL FREEDOM MUSIC").font(.headline)
+                            Text("MP3-Player").font(.headline)
                             Text("Version \(updates.currentVersion) (Build \(updates.currentBuild))")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
@@ -299,7 +299,7 @@ struct SettingsView: View {
                 }
             Color.clear
                 .fileExporter(isPresented: $showExporter, document: exportDocument, contentType: .json,
-                              defaultFilename: "ILLEGAL-FREEDOM-MUSIC-Sicherung") { result in
+                              defaultFilename: "MP3-Player-Sicherung") { result in
                     switch result {
                     case .success: backupStatus = "✓ Sicherung gespeichert."
                     case .failure(let error): backupStatus = "Sicherung fehlgeschlagen: \(error.localizedDescription)"

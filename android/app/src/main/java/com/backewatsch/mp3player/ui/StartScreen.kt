@@ -81,7 +81,7 @@ fun StartScreen() {
             Row(Modifier.padding(start = 16.dp, top = 24.dp, end = 16.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(greeting(), style = MaterialTheme.typography.headlineMedium)
-                    Text("ILLEGAL FREEDOM MUSIC", style = MaterialTheme.typography.labelMedium, color = Accent,
+                    Text("MP3-Player", style = MaterialTheme.typography.labelMedium, color = Accent,
                         fontFamily = CyberMono, letterSpacing = 2.sp)
                 }
                 androidx.compose.material3.FilledTonalIconButton(onClick = { nav.openSearch() },

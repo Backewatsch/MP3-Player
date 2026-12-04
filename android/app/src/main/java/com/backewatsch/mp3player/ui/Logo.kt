@@ -21,7 +21,7 @@ import com.backewatsch.mp3player.R
 import java.io.ByteArrayOutputStream
 import java.io.File
 
-/** Das App-Logo (ILLEGAL FREEDOM MUSIC) als Bild – wird als Cover neben jedem Lied gezeigt */
+/** Das App-Logo (MP3-Player) als Bild – wird als Cover neben jedem Lied gezeigt */
 @Composable
 fun LogoArt(size: Dp, shape: Shape) {
     Box(Modifier.size(size).clip(shape)) {

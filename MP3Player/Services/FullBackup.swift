@@ -196,7 +196,7 @@ extension Library {
             try? FileManager.default.removeItem(at: folder)
             throw BackupError.notEnoughSpace(needed)
         }
-        let url = folder.appendingPathComponent("ILLEGAL-FREEDOM-MUSIC-Sicherung.zip")
+        let url = folder.appendingPathComponent("MP3-Player-Sicherung.zip")
         do {
             try await Task.detached(priority: .userInitiated) {
                 try PortableBackup.write(state: state, to: url) { done, total in

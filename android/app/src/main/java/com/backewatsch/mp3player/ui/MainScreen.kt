@@ -307,7 +307,7 @@ private fun UpdatePrompt() {
             androidx.compose.foundation.layout.Column {
                 when (val s = install) {
                     is com.backewatsch.mp3player.update.UpdateChecker.Install.NeedsPermission ->
-                        Text("Einmalig nötig: Erlaube ILLEGAL FREEDOM MUSIC, Apps zu installieren.\n\nTippe auf „Erlauben“, schalte „Aus dieser Quelle zulassen“ ein und komm zurück – das Update startet dann automatisch.",
+                        Text("Einmalig nötig: Erlaube MP3-Player, Apps zu installieren.\n\nTippe auf „Erlauben“, schalte „Aus dieser Quelle zulassen“ ein und komm zurück – das Update startet dann automatisch.",
                             modifier = Modifier.testTag("updateNeedsPermission"))
                     is com.backewatsch.mp3player.update.UpdateChecker.Install.Downloading -> {
                         Text("Version ${release.version} wird geladen … ${(s.progress * 100).toInt()} %")
@@ -318,7 +318,7 @@ private fun UpdatePrompt() {
                         Text("Android installiert das Update – bitte im nächsten Fenster „Aktualisieren“ bzw. „Installieren“ tippen. Die App startet danach neu.")
                     is com.backewatsch.mp3player.update.UpdateChecker.Install.Failed ->
                         Text(s.message, modifier = Modifier.testTag("updateError"))
-                    else -> Text("Version ${release.version} von ILLEGAL FREEDOM MUSIC ist da" +
+                    else -> Text("Version ${release.version} von MP3-Player ist da" +
                         (if (release.notes.isNotBlank()) ":\n\n" + release.notes.take(300) else ".") +
                         "\n\nDeine Musik und Playlists bleiben erhalten.")
                 }

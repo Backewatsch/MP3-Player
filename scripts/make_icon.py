@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt das App-Logo „ILLEGAL FREEDOM MUSIC“ aus denselben Formen für Android (Vektor) und iPhone (PNG).
+"""Erzeugt das App-Logo „MP3-Player“ aus denselben Formen für Android (Vektor) und iPhone (PNG).
 
 Motiv: eine Gestalt mit Kapuze und Kopfhörern sitzt bei Sonnenuntergang auf einem fahrenden Güterwagen,
 dahinter Berge und Oberleitung, auf dem Wagen ein Noten-Tag. Ohne Schrift.

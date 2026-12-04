@@ -93,7 +93,7 @@ class Backup(private val library: Library) {
                     }
                 }
             }
-            val backup = state ?: throw Library.LibraryException("Das ist keine Sicherung von ILLEGAL FREEDOM MUSIC.")
+            val backup = state ?: throw Library.LibraryException("Das ist keine Sicherung der App „MP3-Player“.")
             return library.restore(backup, music, artwork)
         } finally {
             withContext(Dispatchers.IO) { dir.deleteRecursively() }
@@ -122,7 +122,7 @@ class Backup(private val library: Library) {
                 }
             }
             state
-        } ?: throw Library.LibraryException("Das ist keine Sicherung von ILLEGAL FREEDOM MUSIC.")
+        } ?: throw Library.LibraryException("Das ist keine Sicherung der App „MP3-Player“.")
         return library.restore(backup, emptyMap(), emptyMap(), addMissing = false)
     }
 
@@ -200,7 +200,7 @@ class Backup(private val library: Library) {
                 }
                 if (seen == 0) {
                     throw Library.LibraryException(
-                        if (state == null) "Das ist keine Sicherung von ILLEGAL FREEDOM MUSIC."
+                        if (state == null) "Das ist keine Sicherung der App „MP3-Player“."
                         else "Diese Sicherung enthält keine Lieder. Erstelle sie auf dem alten Handy mit „Alle Lieder exportieren“.")
                 }
                 library.coverVersion.value++

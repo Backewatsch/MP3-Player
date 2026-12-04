@@ -368,7 +368,7 @@ struct RecapSummaryCard: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text("ILLEGAL FREEDOM MUSIC").font(.caption2).tracking(2).opacity(0.6)
+            Text("MP3-Player").font(.caption2).tracking(2).opacity(0.6)
         }
         .foregroundStyle(.white)
         .padding(22)
