@@ -83,6 +83,15 @@ fun LyricsSheet(track: Track, onDismiss: () -> Unit) {
                     IconButton(onClick = { draft = lyrics.orEmpty(); editing = true }, modifier = Modifier.testTag("lyricsEdit")) {
                         Icon(Icons.Default.Edit, "Songtext bearbeiten", tint = Color.White)
                     }
+                } else {
+                    // Oben neben dem Titel: Hier verdeckt die Tastatur die Knöpfe nie
+                    TextButton(onClick = { editing = false }) { Text("Abbrechen", color = Color.White) }
+                    TextButton(onClick = {
+                        val text = draft
+                        app.scope.launch(Dispatchers.IO) { app.library.setLyrics(track, text) }
+                        lyrics = draft.trim().ifEmpty { null }
+                        editing = false
+                    }, modifier = Modifier.testTag("lyricsSave")) { Text("Sichern", color = Color.White, fontWeight = FontWeight.Bold) }
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -92,16 +101,6 @@ fun LyricsSheet(track: Track, onDismiss: () -> Unit) {
                     placeholder = { Text("Songtext hier einfügen …") },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp).weight(1f).testTag("lyricsField"),
                 )
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                    Spacer(Modifier.weight(1f))
-                    TextButton(onClick = { editing = false }) { Text("Abbrechen", color = Color.White) }
-                    TextButton(onClick = {
-                        val text = draft
-                        app.scope.launch(Dispatchers.IO) { app.library.setLyrics(track, text) }
-                        lyrics = draft.trim().ifEmpty { null }
-                        editing = false
-                    }, modifier = Modifier.testTag("lyricsSave")) { Text("Sichern", color = Color.White, fontWeight = FontWeight.Bold) }
-                }
             } else {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
                     when {
