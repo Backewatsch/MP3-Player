@@ -76,6 +76,7 @@ class SleepTimerTest {
         }
         instrumentation.runOnMainSync { app.player.startSleepTimerMs(2_000); app.player.cancelSleepTimer() }
         Thread.sleep(3_000)
-        waitFor("abgebrochener Timer schaltet nichts aus", 1_500) { app.player.state.value.isPlaying }
+        // Hätte der Timer ausgeschaltet, bliebe die Musik pausiert – kurzes Nachladen beim Wiederholen ist dagegen erlaubt
+        waitFor("abgebrochener Timer schaltet nichts aus", 10_000) { app.player.state.value.isPlaying }
     }
 }

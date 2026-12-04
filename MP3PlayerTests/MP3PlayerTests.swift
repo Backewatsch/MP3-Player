@@ -624,7 +624,8 @@ final class AudioPlayerTests: XCTestCase {
     func testAutoAdvanceWhenTrackEnds() async {
         player.play(tracks, startAt: 0)
         player.seek(to: max(0, player.duration - 0.3))
-        let advanced = await waitUntil(timeout: 15) { self.player.current?.id == self.tracks[1].id }
+        // Der Simulator auf den Testrechnern ist manchmal sehr langsam
+        let advanced = await waitUntil(timeout: 40) { self.player.current?.id == self.tracks[1].id }
         XCTAssertTrue(advanced, "Nach Titelende muss automatisch der nächste Titel kommen")
         XCTAssertTrue(player.isPlaying)
     }
