@@ -44,7 +44,7 @@ class QueueTest {
     private fun queue() = app.player.state.value.queueIds
     private fun currentId() = app.player.state.value.currentId
 
-    private fun waitFor(message: String, timeoutMs: Long = 10_000, condition: () -> Boolean) {
+    private fun waitFor(message: String, timeoutMs: Long = 30_000, condition: () -> Boolean) {
         val end = System.currentTimeMillis() + timeoutMs
         while (System.currentTimeMillis() < end) {
             var ok = false

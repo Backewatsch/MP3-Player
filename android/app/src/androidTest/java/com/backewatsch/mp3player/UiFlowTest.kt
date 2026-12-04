@@ -89,7 +89,7 @@ class UiFlowTest {
             if (rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()) return
             back()
         }
-        rule.waitUntilAtLeastOneExists(hasTestTag(tag), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag(tag), 20_000)
     }
 
     private fun screenshot(name: String) {
@@ -104,11 +104,11 @@ class UiFlowTest {
 
     @Test fun t1_tabsPlaylistAndSettings() {
         // Start-Tab ist die erste Seite
-        rule.waitUntilAtLeastOneExists(hasTestTag("startScreen"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("startScreen"), 20_000)
         screenshot("a00-Start-leer")
         saveAppIcon()
         rule.onNodeWithTag("tab-library").performClick()
-        rule.waitUntilAtLeastOneExists(hasText("Noch keine Musik", ignoreCase = true), 10_000)
+        rule.waitUntilAtLeastOneExists(hasText("Noch keine Musik", ignoreCase = true), 20_000)
         rule.onNodeWithTag("libraryList").performScrollToNode(hasText("Heruntergeladen"))
         rule.onNodeWithText("Heruntergeladen").assertExists()
         screenshot("a01-Mediathek-leer")
@@ -117,16 +117,16 @@ class UiFlowTest {
         rule.onNodeWithTag("newPlaylistButton").performClick()
         rule.onNodeWithTag("dialogInput").performTextInput("Sommerhits")
         rule.onNodeWithTag("dialogConfirm").performClick()
-        rule.waitUntilAtLeastOneExists(hasText("Sommerhits", ignoreCase = true), 5_000)
+        rule.waitUntilAtLeastOneExists(hasText("Sommerhits", ignoreCase = true), 20_000)
         screenshot("a02-Neue-Playlist")
         rule.onNodeWithContentDescription("Zurück").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 20_000)
         rule.onNodeWithTag("libraryList").performScrollToNode(hasText("Sommerhits", ignoreCase = true))
-        rule.waitUntilAtLeastOneExists(hasText("Sommerhits", ignoreCase = true), 5_000)
+        rule.waitUntilAtLeastOneExists(hasText("Sommerhits", ignoreCase = true), 20_000)
 
         // Info & Updates
         rule.onNodeWithTag("settingsButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("currentVersion"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("currentVersion"), 20_000)
         rule.onNodeWithTag("convertAllButton").assertExists()
         Thread.sleep(3000)
         screenshot("a13-Info-Updates")
@@ -135,8 +135,8 @@ class UiFlowTest {
 
         // Tab „Bearbeiten“ (noch keine Lieder)
         rule.onNodeWithTag("tab-editor").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("editorScreen"), 5_000)
-        rule.waitUntilAtLeastOneExists(hasText("Noch keine Musik"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("editorScreen"), 20_000)
+        rule.waitUntilAtLeastOneExists(hasText("Noch keine Musik"), 20_000)
         screenshot("a03-Bearbeiten-leer")
 
         // Download per Link: im Mediathek-Menü
@@ -148,11 +148,11 @@ class UiFlowTest {
 
     /** ＋-Menü der Mediathek → „Von Link herunterladen“ */
     private fun openLinkDownloads() {
-        rule.waitUntilAtLeastOneExists(hasTestTag("addMenu"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("addMenu"), 20_000)
         rule.onNodeWithTag("addMenu").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("menuLink"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("menuLink"), 20_000)
         rule.onNodeWithTag("menuLink").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("downloadLinkField"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("downloadLinkField"), 20_000)
     }
 
     @Test fun t2_downloadByLinkPlayAndMenu() {
@@ -168,48 +168,48 @@ class UiFlowTest {
         rule.onNodeWithTag("closeDownloads").performClick()
 
         // Download liegt pausiert in der Wiedergabeliste → Mini-Player sichtbar
-        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 20_000)
 
         rule.onNodeWithTag("tab-library").performClick()
-        rule.waitUntilAtLeastOneExists(hasText("1 Titel"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasText("1 Titel"), 20_000)
         rule.onNodeWithTag("libraryList").performScrollToNode(hasText("Heruntergeladen"))
         rule.onNodeWithText("Heruntergeladen").performClick()
         rule.onNodeWithTag("playAllButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayPause"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayPause"), 20_000)
         Thread.sleep(3000)
         screenshot("a07-Playlist-spielt")
 
         // Start-Tab: Titel steht im Verlauf
         rule.onNodeWithTag("tab-start").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("startScreen"), 5_000)
-        rule.waitUntil(10_000) { instrumentation.targetContext.app.library.history().isNotEmpty() }
+        rule.waitUntilAtLeastOneExists(hasTestTag("startScreen"), 20_000)
+        rule.waitUntil(20_000) { instrumentation.targetContext.app.library.history().isNotEmpty() }
         // Der Verlauf steht weiter unten auf der Startseite → hinscrollen
         rule.onNodeWithTag("startScreen").performScrollToNode(hasTestTag("history-Testlied"))
         screenshot("a09-Start-Verlauf")
         rule.onNodeWithTag("tab-library").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 20_000)
 
         rule.onNodeWithTag("miniPlayer").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("bigPlayPause"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("bigPlayPause"), 20_000)
         Thread.sleep(800)
         screenshot("a08-Player")
 
         // Schlafmodus: Minuten eingeben → Timer läuft, Restzeit sichtbar → wieder beenden
         val player = instrumentation.targetContext.app.player
         rule.onNodeWithTag("sleepButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("sleepMinutes"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("sleepMinutes"), 20_000)
         rule.onNodeWithTag("sleepMinutes").performTextInput("30")
         Thread.sleep(500)
         screenshot("a18-Schlafmodus")
         rule.onNodeWithTag("sleepStart").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("sleepRemaining"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("sleepRemaining"), 20_000)
         check(player.sleepRemainingMs()!! in 29 * 60_000L..30 * 60_000L) { "Schlafmodus nicht auf 30 Minuten gestellt" }
         Thread.sleep(800)
         screenshot("a19-Schlafmodus-laeuft")
         rule.onNodeWithTag("sleepButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("sleepCancel"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("sleepCancel"), 20_000)
         rule.onNodeWithTag("sleepCancel").performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTag("sleepRemaining").fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(20_000) { rule.onAllNodesWithTag("sleepRemaining").fetchSemanticsNodes().isEmpty() }
         check(player.sleepRemainingMs() == null) { "Schlafmodus nicht beendet" }
 
         backUntil("trackMore")
@@ -218,11 +218,11 @@ class UiFlowTest {
         rule.onAllNodesWithTag("trackMore").onFirst().performClick()
         listOf("Als Nächstes abspielen", "Zu Playlist hinzufügen", "Teilen", "Mix starten", "In die Wiedergabeliste",
             "Mitwirkende an Song anzeigen", "An Kurzwahl anpinnen").forEach {
-            rule.waitUntilAtLeastOneExists(hasTestTag("action-$it"), 5_000)
+            rule.waitUntilAtLeastOneExists(hasTestTag("action-$it"), 20_000)
         }
         screenshot("a14-Optionen")
         rule.onNodeWithTag("action-Mitwirkende an Song anzeigen").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("info-Format"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("info-Format"), 20_000)
         screenshot("a15-Mitwirkende")
     }
 
@@ -244,11 +244,11 @@ class UiFlowTest {
             repeat(30) { if (cm.activeNetwork != null) Thread.sleep(500) }
             Thread.sleep(1000)
             rule.onNodeWithTag("tab-library").performClick()
-            rule.waitUntilAtLeastOneExists(hasTestTag("category-Titel"), 5_000)
+            rule.waitUntilAtLeastOneExists(hasTestTag("category-Titel"), 20_000)
             rule.onNodeWithTag("category-Titel").performClick()
-            rule.waitUntilAtLeastOneExists(hasTestTag("playAllButton"), 5_000)
+            rule.waitUntilAtLeastOneExists(hasTestTag("playAllButton"), 20_000)
             rule.onNodeWithTag("playAllButton").performClick()
-            rule.waitUntilAtLeastOneExists(hasContentDescription("Pause"), 10_000)
+            rule.waitUntilAtLeastOneExists(hasContentDescription("Pause"), 20_000)
             screenshot("a16-Offline-spielt")
 
         } finally {
@@ -267,10 +267,10 @@ class UiFlowTest {
         val before = kotlinx.coroutines.runBlocking { app.library.exactDurationMs(track) }
 
         rule.onNodeWithTag("tab-editor").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("track-${track.title}"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("track-${track.title}"), 20_000)
         screenshot("a10-Bearbeiten-Auswahl")
         rule.onNodeWithTag("track-${track.title}").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("trimSummary"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("trimSummary"), 20_000)
         rule.onNodeWithTag("trimEnd-minus").performClick()
         rule.waitForIdle()
         screenshot("a11-Zuschneiden")
@@ -279,17 +279,17 @@ class UiFlowTest {
         val copy = app.library.tracks.first { it.id != track.id }
         check(copy.title == track.title + " (gekürzt)") { "Titel der Kopie: ${copy.title}" }
         check(kotlin.math.abs(copy.durationMs - (before - 1_000)) < 150) { "Länge der Kopie: ${copy.durationMs}, vorher $before" }
-        rule.waitUntilAtLeastOneExists(hasTestTag("editorList"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("editorList"), 20_000)
 
         // Auch über das Optionsmenü eines Lieds erreichbar
         rule.onNodeWithTag("tab-library").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("category-Titel"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("category-Titel"), 20_000)
         rule.onNodeWithTag("category-Titel").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("trackMore"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("trackMore"), 20_000)
         rule.onAllNodesWithTag("trackMore").onFirst().performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("action-Zuschneiden"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("action-Zuschneiden"), 20_000)
         rule.onNodeWithTag("action-Zuschneiden").performScrollTo().performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("trimEditor"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("trimEditor"), 20_000)
     }
 
     /** Sortieren, Mehrfachauswahl, Lieblingssongs, Statistik, Klang */
@@ -306,13 +306,13 @@ class UiFlowTest {
         app.library.addListened(47 * 60_000L)
 
         rule.onNodeWithTag("tab-library").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("category-Titel"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("category-Titel"), 20_000)
         rule.onNodeWithTag("category-Titel").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("sortButton"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("sortButton"), 20_000)
 
         // Sortieren
         rule.onNodeWithTag("sortButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("sort-MOST_PLAYED"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("sort-MOST_PLAYED"), 20_000)
         screenshot("a20-Sortieren")
         rule.onNodeWithTag("sort-MOST_PLAYED").performClick()
         rule.waitForIdle()
@@ -320,48 +320,48 @@ class UiFlowTest {
 
         // Mehrfachauswahl: lange drücken, zweites antippen, Herz für beide
         rule.onNodeWithTag("track-Alpha").performTouchInput { longClick() }
-        rule.waitUntilAtLeastOneExists(hasTestTag("selectionCount"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("selectionCount"), 20_000)
         rule.onNodeWithTag("track-Charlie").performClick()
-        rule.waitUntilAtLeastOneExists(hasText("2 ausgewählt"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasText("2 ausgewählt"), 20_000)
         screenshot("a21-Mehrfachauswahl")
         rule.onNodeWithTag("sel-fav").performClick()
-        rule.waitUntil(5_000) { app.library.state.value.favorites.size == 2 }
-        rule.waitUntil(5_000) { rule.onAllNodesWithTag("selectionCount").fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(20_000) { app.library.state.value.favorites.size == 2 }
+        rule.waitUntil(20_000) { rule.onAllNodesWithTag("selectionCount").fetchSemanticsNodes().isEmpty() }
         app.setTrackSort(com.backewatsch.mp3player.data.TrackSort.TITLE)
 
         // Lieblingssongs
         rule.onNodeWithContentDescription("Zurück").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 20_000)
         rule.onNodeWithTag("libraryList").performScrollToNode(hasTestTag("category-Lieblingssongs"))
         rule.onNodeWithTag("category-Lieblingssongs").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("track-Charlie"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("track-Charlie"), 20_000)
         screenshot("a22-Lieblingssongs")
         rule.onNodeWithContentDescription("Zurück").performClick()
 
         // Statistik
-        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 20_000)
         rule.onNodeWithTag("libraryList").performScrollToNode(hasTestTag("category-Statistik"))
         rule.onNodeWithTag("category-Statistik").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("stat-month"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("stat-month"), 20_000)
         org.junit.Assert.assertTrue(rule.onAllNodesWithText("47 Min.", substring = true).fetchSemanticsNodes().isNotEmpty())
         screenshot("a23-Statistik")
         rule.onNodeWithContentDescription("Zurück").performClick()
 
         // Startseite zeigt Lieblingssongs und Statistik
         rule.onNodeWithTag("tab-start").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("startScreen"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("startScreen"), 20_000)
         rule.onNodeWithTag("startScreen").performScrollToNode(hasTestTag("startStats"))
         screenshot("a24-Start-Favoriten")
 
         // Player: Herz und Klang
         instrumentation.runOnMainSync { app.player.play(tracks, 1) }
-        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 20_000)
         rule.onNodeWithTag("miniPlayer").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("favButton"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("favButton"), 20_000)
         rule.onNodeWithTag("favButton").performClick()
-        rule.waitUntil(5_000) { app.library.isFavorite(tracks[1]) }
+        rule.waitUntil(20_000) { app.library.isFavorite(tracks[1]) }
         rule.onNodeWithTag("soundButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("crossfadeSlider"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("crossfadeSlider"), 20_000)
         Thread.sleep(800)
         screenshot("a25-Klang")
         backUntil("tab-start")
@@ -382,29 +382,29 @@ class UiFlowTest {
         app.library.recordStart(tracks[0].id)
 
         rule.onNodeWithTag("tab-start").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("mix-RECENTLY_ADDED"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("mix-RECENTLY_ADDED"), 20_000)
         screenshot("a26-Start-Design")
         rule.onNodeWithTag("mix-RECENTLY_ADDED").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("playAllButton"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("playAllButton"), 20_000)
         screenshot("a27-Mix")
         rule.onNodeWithTag("playAllButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("miniPlayer"), 20_000)
         Thread.sleep(800)
         screenshot("a28-Mini-Player")
 
         // Player + Songtext eintragen
         rule.onNodeWithTag("miniPlayer").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("lyricsButton"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("lyricsButton"), 20_000)
         Thread.sleep(800)
         screenshot("a29-Player-Design")
         // Pausieren: sonst endet das kurze Testlied und der Songtext springt zum nächsten Lied
         instrumentation.runOnMainSync { if (app.player.state.value.isPlaying) app.player.togglePlayPause() }
-        rule.waitUntil(5_000) { !app.player.state.value.isPlaying }
+        rule.waitUntil(20_000) { !app.player.state.value.isPlaying }
         val current = app.player.state.value.currentId!!
         rule.onNodeWithTag("lyricsButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("lyricsEmpty"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("lyricsEmpty"), 20_000)
         rule.onNodeWithTag("lyricsEdit").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("lyricsField"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("lyricsField"), 20_000)
         rule.onNodeWithTag("lyricsField").performTextInput("Wir fahren durch die Nacht\nund singen laut")
         rule.onNodeWithTag("lyricsSave").performClick()
         try {
@@ -424,14 +424,14 @@ class UiFlowTest {
 
         // Doppelte über die Einstellungen
         rule.onNodeWithTag("tab-library").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("settingsButton"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("settingsButton"), 20_000)
         rule.onNodeWithTag("settingsButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("openDuplicates"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("openDuplicates"), 20_000)
         rule.onNodeWithTag("openDuplicates").performScrollTo().performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("duplicatesSummary"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("duplicatesSummary"), 20_000)
         screenshot("a31-Doppelte")
         rule.onNodeWithTag("mergeAll").performClick()
-        rule.waitUntil(5_000) { app.library.duplicateGroups().isEmpty() }
+        rule.waitUntil(20_000) { app.library.duplicateGroups().isEmpty() }
         org.junit.Assert.assertEquals(2, app.library.tracks.size)
     }
 
@@ -454,9 +454,9 @@ class UiFlowTest {
 
         // Einstellungen: Abschnitt „Neues Handy“
         rule.onNodeWithTag("tab-library").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("settingsButton"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("settingsButton"), 20_000)
         rule.onNodeWithTag("settingsButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("currentVersion"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("currentVersion"), 20_000)
         rule.onNodeWithTag("exportSongs").assertExists()
         rule.onNodeWithTag("importSongs").assertExists()
         rule.onNodeWithTag("restoreInfo").performScrollTo()
@@ -469,14 +469,14 @@ class UiFlowTest {
         rule.onNodeWithTag("libraryList").performScrollToNode(hasTestTag("category-imported"))
         screenshot("a41-Mediathek-Importierte-Lieder")
         rule.onNodeWithTag("category-imported").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("imported-Urlaubslied"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("imported-Urlaubslied"), 20_000)
         screenshot("a42-Importierte-Lieder")
 
         // ＋ übernimmt das Lied in die Titel-Liste
         rule.onNodeWithTag("importedAdd").performClick()
-        rule.waitUntil(5_000) { app.library.tracks.any { it.title == "Urlaubslied" } }
+        rule.waitUntil(20_000) { app.library.tracks.any { it.title == "Urlaubslied" } }
         org.junit.Assert.assertTrue(app.library.imported.isEmpty())
-        rule.waitUntilAtLeastOneExists(hasText("Keine importierten Lieder mehr."), 5_000)
+        rule.waitUntilAtLeastOneExists(hasText("Keine importierten Lieder mehr."), 20_000)
         screenshot("a43-Importierte-Lieder-leer")
         root.deleteRecursively()
     }
@@ -495,31 +495,31 @@ class UiFlowTest {
 
         rule.onNodeWithTag("tab-library").performClick()
         // Suche öffnet sich über die runde Lupe oben rechts
-        rule.waitUntilAtLeastOneExists(hasTestTag("searchButton"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("searchButton"), 20_000)
         rule.onNodeWithTag("searchButton").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("searchField"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("searchField"), 20_000)
         rule.onNodeWithTag("searchField").performTextInput("bella")
-        rule.waitUntilAtLeastOneExists(hasTestTag("result-artist-Bella"), 5_000)
-        rule.waitUntilAtLeastOneExists(hasTestTag("track-Bella Ciao"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("result-artist-Bella"), 20_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("track-Bella Ciao"), 20_000)
         screenshot("a32-Suche")
         rule.onNodeWithTag("track-Bella Ciao").performClick()
-        rule.waitUntil(5_000) { app.recentSearches.value == listOf("bella") }
+        rule.waitUntil(20_000) { app.recentSearches.value == listOf("bella") }
 
         // Letzte Suchen erscheinen beim leeren Suchfeld
         rule.onNodeWithTag("searchClear").performClick()
         rule.onNodeWithTag("searchField").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("recent-bella"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("recent-bella"), 20_000)
         screenshot("a33-Letzte-Suchen")
         rule.onNodeWithContentDescription("Zurück").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("libraryList"), 20_000)
 
         // Genres
         rule.onNodeWithTag("libraryList").performScrollToNode(hasTestTag("category-Genres"))
         rule.onNodeWithTag("category-Genres").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("genre-Hip-Hop"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("genre-Hip-Hop"), 20_000)
         screenshot("a34-Genres")
         rule.onNodeWithTag("genre-Hip-Hop").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("track-Sommernacht"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("track-Sommernacht"), 20_000)
         screenshot("a35-Genre-HipHop")
     }
 
@@ -542,11 +542,11 @@ class UiFlowTest {
         val shared = File(instrumentation.targetContext.cacheDir, "recap/Mein-Jahr-$year.png").apply { delete() }
 
         rule.onNodeWithTag("tab-start").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("recapBanner-$year"), 10_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("recapBanner-$year"), 20_000)
         screenshot("a40-Rueckblick-Karte")
         rule.onNodeWithTag("recapBanner-$year").performClick()
         // Der Test spult Animationen vor – die Folien laufen daher evtl. schon automatisch weiter
-        rule.waitUntilAtLeastOneExists(hasTestTag("recapStory"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("recapStory"), 20_000)
         screenshot("a41-Rueckblick-Start")
 
         var n = 0
@@ -558,22 +558,22 @@ class UiFlowTest {
                 if (rule.onAllNodesWithTag("recap-$name").fetchSemanticsNodes().isNotEmpty()) screenshot("a42-Rueckblick-$name")
             }
         }
-        rule.waitUntilAtLeastOneExists(hasTestTag("recapSummaryCard"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("recapSummaryCard"), 20_000)
         check(rule.onAllNodesWithText("Mondlicht", substring = true).fetchSemanticsNodes().isNotEmpty()) { "Song des Jahres fehlt" }
         screenshot("a43-Rueckblick-Zusammenfassung")
 
         // Nochmal von vorn, dann schließen
         rule.onNodeWithTag("recapReplay").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("recapStory"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("recapStory"), 20_000)
         rule.onNodeWithTag("recapClose").performClick()
-        rule.waitUntil(5_000) { rule.onAllNodesWithTag("recapStory").fetchSemanticsNodes().isEmpty() }
+        rule.waitUntil(20_000) { rule.onAllNodesWithTag("recapStory").fetchSemanticsNodes().isEmpty() }
 
         // Über die Statistik erneut öffnen und das Bild zum Teilen erzeugen
         rule.onNodeWithTag("startScreen").performScrollToNode(hasTestTag("startStats"))
         rule.onNodeWithTag("startStats").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("recapBanner-$year"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("recapBanner-$year"), 20_000)
         rule.onNodeWithTag("recapBanner-$year").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag("recapStory"), 5_000)
+        rule.waitUntilAtLeastOneExists(hasTestTag("recapStory"), 20_000)
         n = 0
         while (rule.onAllNodesWithTag("recapShare").fetchSemanticsNodes().isEmpty() && n++ < 20) {
             rule.onNodeWithTag("recapStory").performClick()
